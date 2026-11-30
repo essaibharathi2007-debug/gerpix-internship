@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internship registration | Gerpix Digital Studio</title>
+  <meta name="description" content="Register for the Gerpix Digital Studio internship in website development, video editing or graphic design.">
+  <meta name="theme-color" content="#0e1118">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#form-panel">Skip to registration form</a>
+
+  <main class="shell">
+    <aside class="intro">
+      <img class="brand" src="/assets/logo-full.png" alt="Gerpix Digital Studio" width="669" height="476">
+      <h1>Register for the Gerpix internship</h1>
+      <p class="lead">Choose your track, tell us about your college, and our team will contact you after reviewing your application.</p>
+
+      <ol class="steps" aria-label="What happens after you register">
+        <li><span class="step-n">1</span><div><strong>Register</strong><span>Fill the form on this page. It takes about three minutes.</span></div></li>
+        <li><span class="step-n">2</span><div><strong>We review</strong><span>Our team checks your application and track choice.</span></div></li>
+        <li><span class="step-n">3</span><div><strong>We contact you</strong><span>You hear from us on the email and mobile number you give.</span></div></li>
+      </ol>
+    </aside>
+
+    <section class="panel" id="form-panel" aria-labelledby="form-title">
+      <div class="panel-inner">
+        <div id="form-view">
+          <h2 id="form-title">Your registration</h2>
+          <p class="hint">Fields marked with * are required.</p>
+
+          <div id="form-alert" class="alert" role="alert" hidden></div>
+
+          <form id="reg-form" novalidate>
+            <!-- Honeypot field for bots. Real users never see this. -->
+            <div class="hp" aria-hidden="true">
+              <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+
+            <fieldset>
+              <legend>About you</legend>
+              <div class="grid">
+                <div class="field span-2">
+                  <label for="fullName">Full name *</label>
+                  <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="80" required>
+                  <p class="err" data-for="fullName"></p>
+                </div>
+                <div class="field">
+                  <label for="email">Email *</label>
+                  <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required>
+                  <p class="err" data-for="email"></p>
+                </div>
+                <div class="field">
+                  <label for="phone">Mobile number *</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="numeric" maxlength="14" placeholder="10-digit number" required>
+                  <p class="err" data-for="phone"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Your college</legend>
+              <div class="grid">
+                <div class="field span-2">
+                  <label for="college">College name *</label>
+                  <input id="college" name="college" type="text" maxlength="140" required>
+                  <p class="err" data-for="college"></p>
+                </div>
+                <div class="field">
+                  <label for="department">Department or course *</label>
+                  <input id="department" name="department" type="text" maxlength="100" placeholder="For example, B.E. CSE" required>
+                  <p class="err" data-for="department"></p>
+                </div>
+                <div class="field">
+                  <label for="year">Year of study *</label>
+                  <select id="year" name="year" required>
+                    <option value="" selected disabled>Select year</option>
+                  </select>
+                  <p class="err" data-for="year"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Your internship</legend>
+
+              <div class="field" role="radiogroup" aria-labelledby="domain-label">
+                <span class="label" id="domain-label">Track *</span>
+                <div class="tracks" id="domain-options"></div>
+                <p class="err" data-for="domain"></p>
+              </div>
+
+              <div class="field" role="radiogroup" aria-labelledby="duration-label">
+                <span class="label" id="duration-label">Duration *</span>
+                <div class="segments" id="duration-options"></div>
+                <p class="err" data-for="duration"></p>
+              </div>
+
+              <div class="field">
+                <label for="skills">Skills or tools you already know</label>
+                <input id="skills" name="skills" type="text" maxlength="300" placeholder="For example, HTML, CSS, Canva, Premiere Pro">
+                <p class="err" data-for="skills"></p>
+              </div>
+
+              <div class="field">
+                <label for="motivation">Why do you want to join?</label>
+                <textarea id="motivation" name="motivation" rows="3" maxlength="800"></textarea>
+                <p class="err" data-for="motivation"></p>
+              </div>
+
+              <div class="field">
+                <label for="resumeLink">Portfolio or resume link</label>
+                <input id="resumeLink" name="resumeLink" type="url" inputmode="url" maxlength="300" placeholder="https://">
+                <p class="err" data-for="resumeLink"></p>
+              </div>
+            </fieldset>
+
+            <div class="field consent">
+              <label class="check">
+                <input type="checkbox" name="consent" id="consent" required>
+                <span>I confirm that the details above are correct and Gerpix Digital Studio may contact me about this internship.</span>
+              </label>
+              <p class="err" data-for="consent"></p>
+            </div>
+
+            <button type="submit" class="submit" id="submit-btn">Submit registration</button>
+          </form>
+        </div>
+
+        <div id="success-view" class="success" hidden tabindex="-1">
+          <div class="tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+          <h2>You're registered</h2>
+          <p id="success-text">We have received your application.</p>
+          <div class="reg-id">
+            <span>Your registration ID</span>
+            <strong id="reg-id">GPX-XXXXXX</strong>
+          </div>
+          <p class="small">Keep this ID safe. Our team will contact you by email or mobile after reviewing your application.</p>
+          <button type="button" class="ghost" id="again-btn">Register another student</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">© <span id="year-now">2026</span> Gerpix Digital Studio</footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
