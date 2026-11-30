@@ -1,33 +1,22 @@
 
-const { Resend } = require('resend');
 const options = require('../config/options');
 
-let resendClient = null;
+let testClient = null;
 
 function isConfigured() {
-  return !!process.env.RESEND_API_KEY;
-}
-
-function getResend() {
-  if (!isConfigured()) {
-    throw new Error('RESEND_API_KEY is not configured');
-  }
-
-  if (!resendClient) {
-    resendClient = new Resend(process.env.RESEND_API_KEY);
-  }
-
-  return resendClient;
+  return !!(
+    process.env.GAS_WEB_APP_URL &&
+    process.env.GAS_SECRET_TOKEN
+  );
 }
 
 // Used by tests
 function _setTransporter(client) {
-  resendClient = client;
+  testClient = client;
 }
 
 function fromAddress() {
-  return process.env.RESEND_FROM ||
-    'GERPIX <onboarding@resend.dev>';
+  return 'GERPIX (Gmail Apps Script)';
 }
 
 const esc = (s) =>
@@ -77,32 +66,63 @@ You received this email because you registered for the ${esc(options.programName
 }
 
 async function sendOne(recipient, subject, body) {
+  if (!isConfigured()) {
+    throw new Error('Google Apps Script email configuration is missing');
+  }
+
   const text = personalize(body, recipient);
 
-  const footer = `\n\n--\nYou received this email because you registered for the ${options.programName}.`;
+  const footer =
+    `\n\n--\nYou received this email because you registered for the ${options.programName}.`;
 
   const message = {
-    from: fromAddress(),
+    token: process.env.GAS_SECRET_TOKEN,
     to: recipient.email,
     subject: personalize(subject, recipient),
     text: text + footer,
     html: renderHtml(text)
   };
 
-  if (process.env.REPLY_TO) {
-    message.replyTo = process.env.REPLY_TO;
+  // Test support
+  if (testClient) {
+    if (typeof testClient.send === 'function') {
+      return await testClient.send(message);
+    }
   }
 
-  const { data, error } = await getResend().emails.send(message);
+  const response = await fetch(process.env.GAS_WEB_APP_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(message),
+    redirect: 'follow'
+  });
 
-  if (error) {
-    throw new Error(error.message || 'Resend email sending failed');
+  const responseText = await response.text();
+
+  let result;
+
+  try {
+    result = JSON.parse(responseText);
+  } catch {
+    throw new Error(
+      'Google Apps Script returned an unexpected response: ' +
+      responseText.slice(0, 180)
+    );
   }
 
-  return data;
+  if (!response.ok || !result.success) {
+    throw new Error(
+      result.error || `Google email service failed (${response.status})`
+    );
+  }
+
+  return result;
 }
 
 // ---------- Background bulk jobs ----------
+
 const jobs = new Map();
 
 const sleep = (ms) =>
@@ -143,7 +163,8 @@ function startJob(recipients, subject, body) {
         });
       }
 
-      await sleep(200);
+      // Avoid sending requests too quickly
+      await sleep(1000);
     }
 
     job.finished = true;
