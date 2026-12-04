@@ -10,7 +10,7 @@ module.exports = {
   // Track "id" is what is saved in the database. Keep ids short and stable.
   domains: [
     { id: 'Website Development', icon: 'monitor', blurb: 'Build and ship real websites' },
-    { id: 'Video Editing', icon: 'play', blurb: 'Cut, edit and finish video content' },
+    
     { id: 'Graphic Design', icon: 'pen', blurb: 'Design visuals, posts and brand assets' }
   ],
 
